@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-system-bg: #000814;
+  --color-system-window: rgba(0, 26, 51, 0.85);
+  --color-system-border: #00e5ff;
+  --color-system-border-dim: rgba(0, 229, 255, 0.3);
+  --color-system-text: #e0f7fa;
+  --color-system-highlight: #00bfff;
+  --color-system-danger: #ff3366;
+  
+  --font-mono: 'Share Tech Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: var(--color-system-text);
+  background-color: var(--color-system-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--color-system-bg);
+}
+
+/* Premium Glassmorphism */
+.premium-glass {
+  background: rgba(0, 8, 20, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Solo Leveling System Window Style */
+.system-window {
+  background-color: var(--color-system-window);
+  border: 2px solid var(--color-system-border);
+  box-shadow: 0 0 15px var(--color-system-border-dim), inset 0 0 20px var(--color-system-border-dim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: relative;
+}
+
+/* Add the tech corners to the system window */
+.system-window::before {
+  content: '';
+  position: absolute;
+  top: -4px; left: -4px;
+  width: 15px; height: 15px;
+  border-top: 2px solid var(--color-system-highlight);
+  border-left: 2px solid var(--color-system-highlight);
+}
+
+.system-window::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; right: -4px;
+  width: 15px; height: 15px;
+  border-bottom: 2px solid var(--color-system-highlight);
+  border-right: 2px solid var(--color-system-highlight);
+}
+
+/* Text glow utilities */
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.8), 0 0 12px rgba(0, 229, 255, 0.4);
+  color: #fff;
+}
+
+.text-glow-danger {
+  text-shadow: 0 0 8px rgba(255, 51, 102, 0.8), 0 0 12px rgba(255, 51, 102, 0.4);
+  color: #fff;
+}
+
+.system-title {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-system-highlight);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-system-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-system-border-dim);
+  border: 1px solid var(--color-system-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-system-highlight);
+}
