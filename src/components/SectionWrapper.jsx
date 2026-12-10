@@ -6,13 +6,10 @@ const SectionWrapper = (Component, idName) => {
       <motion.section
         initial="hidden"
         whileInView="show"
-        viewport={{ amount: 0.25 }}
-        className="max-w-7xl mx-auto px-4 relative z-0"
+        viewport={{ once: true, amount: 0.1 }}
+        className="max-w-7xl mx-auto px-6 py-16 sm:py-24 relative z-0 scroll-mt-20"
         id={idName}
       >
-        <span className="hash-span" id={idName}>
-          &nbsp;
-        </span>
         <Component />
       </motion.section>
     );
